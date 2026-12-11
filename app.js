@@ -211,8 +211,12 @@ function mainArticlesFirst(posts,issueSlug) {
   const main=mainArticles(issueSlug).filter(p=>posts.includes(p));
   return main.length?[...main,...posts.filter(p=>!main.includes(p))]:posts;
 }
+function currentIssueCategory() {
+  const coveredIssues=new Set(issueCatalog.filter(issue=>issueCovers[issue.id]?.url).map(issue=>issue.categorySlug));
+  return latestIssueCategory(category=>coveredIssues.has(category.slug))||latestIssueCategory();
+}
 function currentIssueHref() {
-  const current=latestIssueCategory();
+  const current=currentIssueCategory();
   if(!current)return '/archive/';
   const issue=issueCatalog.find(i=>i.categorySlug===current.slug&&(i.pdf||issueEmbedUrl(i)));
   return issue?'/issue/'+encodeURIComponent(issue.id)+'/':'/section/'+encodeURIComponent(current.slug)+'/';
@@ -309,8 +313,7 @@ function home() {
   const lead=rotatingLead()||state.posts.find(p=>hasCategory(p,'homepage-featured'))||state.posts[0];
   if(!lead)return pageWrap('The Politic',sectionHeader('The Politic','No published articles are available.'));
   const rest=state.posts.filter(p=>p.id!==lead.id);
-  const coveredIssues=new Set(issueCatalog.filter(issue=>issueCovers[issue.id]?.url).map(issue=>issue.categorySlug));
-  const current=latestIssueCategory(category=>coveredIssues.has(category.slug))||latestIssueCategory();
+  const current=currentIssueCategory();
   const homeSide=rest.slice(0,3);
   const used=new Set([lead,...homeSide].map(p=>p.id));
   const currentIssue=currentIssueFeature(current,used);
