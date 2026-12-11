@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://thepolitic.org/</loc><lastmod>2026-11-24</lastmod><priority>1.0</priority></url>
+  <url><loc>https://thepolitic.org/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://thepolitic.org/article/the-manhattan-project-of-the-21st-century/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://thepolitic.org/article/we-want-to-see-change-seven-yale-students-on-the-issues-driving-their-midterm-votes/</loc><lastmod>2026-11-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://thepolitic.org/article/sorry-than-safe-implications-of-hugging-face-incident/</loc><lastmod>2026-11-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://thepolitic.org/article/gen-zs-9-matcha/</loc><lastmod>2026-11-03</lastmod><priority>0.7</priority></url>
@@ -3807,6 +3808,8 @@
   <url><loc>https://thepolitic.org/section/yale-politic-x-tsinghua-special-issue/</loc><priority>0.5</priority></url>
   <url><loc>https://thepolitic.org/section/high-school-competition/</loc><priority>0.5</priority></url>
   <url><loc>https://thepolitic.org/section/2026-2027-issue-i/</loc><priority>0.5</priority></url>
+  <url><loc>https://thepolitic.org/section/2026-2027-issue-ii/</loc><priority>0.5</priority></url>
+  <url><loc>https://thepolitic.org/issue/2026-2027-issue-ii/</loc><priority>0.4</priority></url>
   <url><loc>https://thepolitic.org/issue/2026-2027-issue-i/</loc><priority>0.4</priority></url>
   <url><loc>https://thepolitic.org/issue/2026-arts-and-politics-special-issue/</loc><priority>0.4</priority></url>
   <url><loc>https://thepolitic.org/issue/2025-2026-ie-democratic-backsliding/</loc><priority>0.4</priority></url>
