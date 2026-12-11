@@ -178,9 +178,9 @@ function legacyHashPath(hash) {
   if(name==='high-school-competition')return routeLink('competition','',params)+anchor;
   return routeLink(name,value,params)+anchor;
 }
-function latestIssueCategory() {
+function latestIssueCategory(include = () => true) {
   const latest=new Map();
-  for(const c of Object.values(state.categories||{}))if(/issue/.test(c.slug)&&c.count>0)latest.set(c.slug,{category:c,date:-Infinity});
+  for(const c of Object.values(state.categories||{}))if(/issue/.test(c.slug)&&c.count>0&&include(c))latest.set(c.slug,{category:c,date:-Infinity});
   for(const p of state.posts)for(const c of p.categories){const entry=latest.get(c.slug);if(entry)entry.date=Math.max(entry.date,Date.parse(p.date));}
   return [...latest.values()].sort((a,b)=>b.date-a.date)[0]?.category;
 }
@@ -309,7 +309,8 @@ function home() {
   const lead=rotatingLead()||state.posts.find(p=>hasCategory(p,'homepage-featured'))||state.posts[0];
   if(!lead)return pageWrap('The Politic',sectionHeader('The Politic','No published articles are available.'));
   const rest=state.posts.filter(p=>p.id!==lead.id);
-  const current=latestIssueCategory();
+  const coveredIssues=new Set(issueCatalog.filter(issue=>issueCovers[issue.id]?.url).map(issue=>issue.categorySlug));
+  const current=latestIssueCategory(category=>coveredIssues.has(category.slug))||latestIssueCategory();
   const homeSide=rest.slice(0,3);
   const used=new Set([lead,...homeSide].map(p=>p.id));
   const currentIssue=currentIssueFeature(current,used);
